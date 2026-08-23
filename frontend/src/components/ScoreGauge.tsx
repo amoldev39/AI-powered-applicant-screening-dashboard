@@ -13,51 +13,51 @@ export const ScoreGauge: React.FC<ScoreGaugeProps> = ({
 }) => {
   const percentage = Math.round(score * 10);
   
-  // Color determination
-  let colorClass = 'text-rose-500 stroke-rose-500';
-  let bgClass = 'bg-rose-500/10 text-rose-400 border-rose-500/20';
+  let colorClass = 'text-[#f87171] stroke-[#f87171]';
+  let badgeClass = 'bg-[#281318] text-[#f87171] border-[#4a1d26]';
+  
   if (score >= 8.0) {
-    colorClass = 'text-emerald-500 stroke-emerald-500';
-    bgClass = 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
+    colorClass = 'text-[#4ade80] stroke-[#4ade80]';
+    badgeClass = 'bg-[#0f2316] text-[#4ade80] border-[#1a4027]';
   } else if (score >= 6.0) {
-    colorClass = 'text-amber-500 stroke-amber-500';
-    bgClass = 'bg-amber-500/10 text-amber-400 border-amber-500/20';
+    colorClass = 'text-[#fbbf24] stroke-[#fbbf24]';
+    badgeClass = 'bg-[#251d10] text-[#fbbf24] border-[#4a3617]';
   }
 
   if (size === 'sm') {
     return (
-      <div className={`inline-flex items-center justify-center font-bold px-2 py-0.5 rounded text-xs border ${bgClass}`}>
-        {score.toFixed(1)}/10
+      <div className={`inline-flex items-center justify-center font-mono font-medium px-2 py-0.5 rounded text-xs border ${badgeClass}`}>
+        {score.toFixed(1)}<span className="text-[10px] opacity-70">/10</span>
       </div>
     );
   }
 
   if (size === 'md') {
     return (
-      <div className="flex items-center gap-2">
-        <div className="w-12 h-12 relative flex items-center justify-center">
+      <div className="flex items-center gap-2.5">
+        <div className="w-10 h-10 relative flex items-center justify-center">
           <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
             <path
-              className="text-slate-800 stroke-current"
-              strokeWidth="3.5"
+              className="text-[#1a1c22] stroke-current"
+              strokeWidth="3.2"
               fill="none"
               d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
             />
             <path
-              className={`${colorClass} transition-all duration-1000 ease-out`}
+              className={`${colorClass} transition-all duration-700 ease-out`}
               strokeDasharray={`${percentage}, 100`}
-              strokeWidth="3.5"
+              strokeWidth="3.2"
               strokeLinecap="round"
               fill="none"
               d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
             />
           </svg>
-          <span className="absolute font-bold text-xs text-white">
+          <span className="absolute font-mono font-bold text-xs text-white">
             {score.toFixed(1)}
           </span>
         </div>
         {showPercentage && (
-          <span className="text-xs text-slate-400">
+          <span className="font-mono text-[11px] text-[#8c92a0]">
             {percentage}%
           </span>
         )}
@@ -65,18 +65,18 @@ export const ScoreGauge: React.FC<ScoreGaugeProps> = ({
     );
   }
 
-  // Large circle
+  // Large circle for audit modal
   return (
-    <div className="w-24 h-24 relative flex items-center justify-center">
+    <div className="w-20 h-20 relative flex items-center justify-center">
       <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
         <path
-          className="text-slate-800 stroke-current"
+          className="text-[#1a1c22] stroke-current"
           strokeWidth="3"
           fill="none"
           d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
         />
         <path
-          className={`${colorClass} transition-all duration-1000 ease-out`}
+          className={`${colorClass} transition-all duration-700 ease-out`}
           strokeDasharray={`${percentage}, 100`}
           strokeWidth="3"
           strokeLinecap="round"
@@ -85,8 +85,8 @@ export const ScoreGauge: React.FC<ScoreGaugeProps> = ({
         />
       </svg>
       <div className="absolute flex flex-col items-center">
-        <span className="text-2xl font-black text-white">{score.toFixed(1)}</span>
-        <span className="text-[10px] text-slate-400 font-medium">{percentage}% FIT</span>
+        <span className="font-mono text-xl font-extrabold text-white">{score.toFixed(1)}</span>
+        <span className="font-mono text-[9px] text-[#8c92a0] uppercase tracking-wider">{percentage}% FIT</span>
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bot, Sparkles, Cpu, Settings as SettingsIcon, Github } from 'lucide-react';
+import { Sliders, Cpu, Github, Layers } from 'lucide-react';
 import { LLMStatus } from '../types';
 
 interface NavbarProps {
@@ -9,52 +9,55 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ llmStatus, onOpenSettings }) => {
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-slate-900/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b border-[#232730] bg-[#0c0d0f]/90 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        {/* Brand */}
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-brand-500/20">
-            <Bot className="w-6 h-6 text-white" />
+        {/* Brand & Masthead */}
+        <div className="flex items-center gap-3.5">
+          <div className="w-8 h-8 rounded-lg bg-[#1a1c22] border border-[#2d323e] flex items-center justify-center text-white font-serif font-bold text-sm">
+            ✦
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <span className="font-extrabold text-lg text-white tracking-tight">Smart ATS</span>
-              <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-brand-500/20 text-brand-400 border border-brand-500/30">
-                AI Screener
+            <div className="flex items-center gap-2.5">
+              <span className="font-serif text-lg font-bold text-white tracking-tight">
+                Candidate Screener
+              </span>
+              <span className="text-[10px] uppercase font-mono tracking-widest px-2 py-0.5 rounded bg-[#1c1e24] text-[#a0a5b5] border border-[#2a2e39]">
+                Editorial ATS
               </span>
             </div>
-            <p className="text-xs text-slate-400 font-medium">Intelligent Resume Parser & Match Scoring</p>
+            <p className="text-[11px] text-[#717684] font-medium hidden sm:block">
+              Semantic Resume Parsing & Objective Rubric Evaluation
+            </p>
           </div>
         </div>
 
-        {/* Right Status & Actions */}
+        {/* Right Status & Controls */}
         <div className="flex items-center gap-3">
           {/* Active Model Indicator */}
-          <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/50 text-xs">
-            <Cpu className="w-3.5 h-3.5 text-brand-400" />
-            <span className="text-slate-400">Engine:</span>
-            <span className="font-semibold text-slate-200">
-              {llmStatus?.model_in_use || 'Auto AI'}
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#14161a] border border-[#232730] text-xs">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4ade80]" />
+            <span className="text-[#8c92a0] text-[11px]">Model:</span>
+            <span className="font-mono text-xs text-white font-medium">
+              {llmStatus?.model_in_use || 'Local Heuristic'}
             </span>
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           </div>
 
-          {/* Settings Modal Button */}
+          {/* Settings Trigger */}
           <button
             onClick={onOpenSettings}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 text-xs font-medium transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#14161a] hover:bg-[#1e2027] text-[#c0c5d0] hover:text-white border border-[#232730] hover:border-[#383d4c] text-xs font-medium transition-all duration-150"
           >
-            <SettingsIcon className="w-3.5 h-3.5" />
-            <span className="hidden md:inline">LLM Config</span>
+            <Sliders className="w-3.5 h-3.5 text-[#8c92a0]" />
+            <span>AI Config</span>
           </button>
 
-          {/* GitHub / Demo Badge */}
+          {/* GitHub link */}
           <a
             href="https://github.com"
             target="_blank"
             rel="noreferrer"
-            className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white border border-slate-700 transition-colors"
-            title="GitHub Repository"
+            className="p-2 rounded-lg bg-[#14161a] hover:bg-[#1e2027] text-[#8c92a0] hover:text-white border border-[#232730] hover:border-[#383d4c] transition-colors"
+            title="Repository Source"
           >
             <Github className="w-4 h-4" />
           </a>

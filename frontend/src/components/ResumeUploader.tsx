@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { UploadCloud, FileText, X, Sparkles, CheckCircle2, Loader2, AlertCircle } from 'lucide-react';
+import { UploadCloud, FileText, X, CheckCircle2, Loader2, AlertCircle, Sparkles } from 'lucide-react';
 import { api } from '../services/api';
 import { Resume } from '../types';
 
@@ -54,7 +54,7 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
     });
 
     if (validFiles.length < newFiles.length) {
-      setErrorMessage('Some files were skipped. Only .pdf, .docx, and .txt files are supported.');
+      setErrorMessage('Some files were ignored. Supported formats: .pdf, .docx, and .txt');
     } else {
       setErrorMessage(null);
     }
@@ -75,7 +75,7 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
 
     try {
       const res = await api.uploadResumes(selectedFiles);
-      setUploadMessage(`Successfully parsed ${res.uploaded_count} resume(s)!`);
+      setUploadMessage(`Indexed ${res.uploaded_count} candidate file(s) into database.`);
       setSelectedFiles([]);
       onUploadSuccess(res.resumes);
     } catch (err: any) {
@@ -86,30 +86,32 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
   };
 
   return (
-    <div className="rounded-2xl glass-panel p-6 mb-6 border border-slate-800 shadow-xl">
-      <div className="flex items-center justify-between mb-4">
+    <div className="editorial-card rounded-xl p-6 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-4">
         <div>
-          <h2 className="text-base font-bold text-white flex items-center gap-2">
-            <UploadCloud className="w-5 h-5 text-brand-400" />
-            Resume Ingestion & Parser
+          <h2 className="font-serif text-lg font-bold text-white tracking-tight">
+            Document Ingestion & Parser
           </h2>
-          <p className="text-xs text-slate-400">
-            Upload candidate resumes (.PDF, .DOCX, .TXT) for structured entity extraction and matching
+          <p className="text-xs text-[#8c92a0]">
+            Upload resumes for structured entity parsing and semantic matching
           </p>
         </div>
+        <span className="text-[11px] font-mono text-[#6b7280]">
+          PDF • DOCX • TXT
+        </span>
       </div>
 
-      {/* Drag and Drop Zone */}
+      {/* Dropzone */}
       <div
         onDragEnter={handleDrag}
         onDragLeave={handleDrag}
         onDragOver={handleDrag}
         onDrop={handleDrop}
         onClick={() => fileInputRef.current?.click()}
-        className={`relative border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-all ${
+        className={`border-2 border-dashed rounded-xl p-7 text-center cursor-pointer transition-all duration-200 ${
           dragActive
-            ? 'border-brand-500 bg-brand-500/10 scale-[1.01]'
-            : 'border-slate-700/80 bg-slate-950/40 hover:border-slate-600 hover:bg-slate-900/50'
+            ? 'border-[#d97706] bg-[#d97706]/10'
+            : 'border-[#232730] bg-[#090a0c]/60 hover:border-[#383d4c] hover:bg-[#0f1013]'
         }`}
       >
         <input
@@ -121,41 +123,41 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
           className="hidden"
         />
 
-        <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-gradient-to-tr from-brand-600/20 to-indigo-600/20 border border-brand-500/30 flex items-center justify-center text-brand-400 shadow-inner">
-          <UploadCloud className="w-7 h-7" />
+        <div className="w-11 h-11 mx-auto mb-2.5 rounded-lg bg-[#14161a] border border-[#232730] flex items-center justify-center text-[#d97706]">
+          <UploadCloud className="w-5 h-5" />
         </div>
 
-        <p className="text-sm font-semibold text-slate-200 mb-1">
-          Drag & drop resumes here, or <span className="text-brand-400 hover:underline">browse files</span>
+        <p className="text-xs font-semibold text-[#e2e5eb] mb-0.5">
+          Drop candidate resumes here, or <span className="text-[#d97706] underline underline-offset-2">browse files</span>
         </p>
-        <p className="text-xs text-slate-500">
-          Supports PDF, Word (.docx), and Plain Text (.txt) formats
+        <p className="text-[11px] text-[#6b7280]">
+          PyMuPDF and layout extractors preserve document integrity automatically
         </p>
       </div>
 
       {/* Selected File Queue */}
       {selectedFiles.length > 0 && (
         <div className="mt-4 space-y-2">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-300">
-            <span>Selected Files ({selectedFiles.length})</span>
+          <div className="flex items-center justify-between text-xs font-mono text-[#8c92a0]">
+            <span>Queued Files ({selectedFiles.length})</span>
             <button
               onClick={() => setSelectedFiles([])}
-              className="text-slate-500 hover:text-slate-300"
+              className="text-[#6b7280] hover:text-[#e0e3eb] transition-colors"
             >
-              Clear All
+              Clear
             </button>
           </div>
 
-          <div className="max-h-40 overflow-y-auto space-y-1.5 pr-1">
+          <div className="max-h-36 overflow-y-auto space-y-1.5 pr-1">
             {selectedFiles.map((file, idx) => (
               <div
                 key={idx}
-                className="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300"
+                className="flex items-center justify-between p-2.5 rounded-lg editorial-inset text-xs text-[#c3c7d2]"
               >
                 <div className="flex items-center gap-2 truncate">
-                  <FileText className="w-4 h-4 text-brand-400 flex-shrink-0" />
+                  <FileText className="w-4 h-4 text-[#8c92a0] flex-shrink-0" />
                   <span className="truncate font-medium">{file.name}</span>
-                  <span className="text-[10px] text-slate-500">
+                  <span className="font-mono text-[10px] text-[#6b7280]">
                     ({(file.size / 1024).toFixed(1)} KB)
                   </span>
                 </div>
@@ -165,7 +167,7 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
                     e.stopPropagation();
                     removeFile(idx);
                   }}
-                  className="p-1 text-slate-500 hover:text-rose-400 transition-colors"
+                  className="p-1 text-[#6b7280] hover:text-[#f87171] transition-colors"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -177,35 +179,35 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
 
       {/* Status Messages */}
       {errorMessage && (
-        <div className="mt-3 p-3 rounded-xl bg-rose-950/40 border border-rose-800/40 text-xs text-rose-400 flex items-center gap-2">
+        <div className="mt-3.5 p-3 rounded-lg bg-[#281318] border border-[#4a1d26] text-xs text-[#f87171] flex items-center gap-2">
           <AlertCircle className="w-4 h-4 flex-shrink-0" />
           <span>{errorMessage}</span>
         </div>
       )}
 
       {uploadMessage && (
-        <div className="mt-3 p-3 rounded-xl bg-emerald-950/40 border border-emerald-800/40 text-xs text-emerald-400 flex items-center gap-2">
+        <div className="mt-3.5 p-3 rounded-lg bg-[#0f2316] border border-[#1a4027] text-xs text-[#4ade80] flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
           <span>{uploadMessage}</span>
         </div>
       )}
 
       {/* Actions */}
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800">
-        <div className="flex items-center gap-2">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#1e2128]">
+        <div>
           {selectedFiles.length > 0 && (
             <button
               onClick={handleUpload}
               disabled={uploading}
-              className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition-colors disabled:opacity-50 flex items-center gap-2"
+              className="px-4 py-2 rounded-lg bg-[#181a20] hover:bg-[#232731] text-[#e0e3eb] border border-[#2b303d] text-xs font-semibold transition-colors disabled:opacity-50 flex items-center gap-2"
             >
               {uploading ? (
                 <>
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  <span>Parsing Files...</span>
+                  <span>Extracting Text...</span>
                 </>
               ) : (
-                <span>Upload & Parse ({selectedFiles.length})</span>
+                <span>Upload & Extract ({selectedFiles.length})</span>
               )}
             </button>
           )}
@@ -214,17 +216,16 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
         <button
           onClick={onTriggerBatchScreening}
           disabled={isEvaluating}
-          className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white text-xs font-bold transition-all disabled:opacity-50 flex items-center gap-2 shadow-lg shadow-brand-600/30"
+          className="px-5 py-2.5 rounded-lg bg-[#d97706] hover:bg-[#b45309] text-white text-xs font-bold transition-all duration-150 disabled:opacity-50 flex items-center gap-2 shadow-sm"
         >
           {isEvaluating ? (
             <>
               <Loader2 className="w-4 h-4 animate-spin" />
-              <span>AI Screening in Progress...</span>
+              <span>Evaluating Rubrics...</span>
             </>
           ) : (
             <>
-              <Sparkles className="w-4 h-4 text-amber-300" />
-              <span>Run AI Match Screening</span>
+              <span>✦ Run Semantic Screening</span>
             </>
           )}
         </button>

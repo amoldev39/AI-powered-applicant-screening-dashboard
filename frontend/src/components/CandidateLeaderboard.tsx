@@ -1,20 +1,14 @@
 import React, { useState } from 'react';
 import {
-  Trophy,
   Search,
-  Filter,
-  Download,
-  Eye,
-  Scale,
-  CheckCircle2,
-  AlertTriangle,
   FileSpreadsheet,
   FileJson,
+  Eye,
+  Scale,
   Sparkles,
-  ChevronRight,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { JobLeaderboard, LeaderboardItem } from '../types';
+import { JobLeaderboard } from '../types';
 import { ScoreGauge } from './ScoreGauge';
 import { SkillBadge } from './SkillBadge';
 import { api } from '../services/api';
@@ -36,13 +30,13 @@ export const CandidateLeaderboard: React.FC<CandidateLeaderboardProps> = ({
 
   if (!leaderboard || leaderboard.candidates.length === 0) {
     return (
-      <div className="rounded-2xl glass-panel p-12 text-center border border-slate-800 shadow-xl">
-        <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-slate-400">
-          <Trophy className="w-8 h-8" />
+      <div className="editorial-card rounded-xl p-12 text-center">
+        <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-[#181a20] border border-[#262a34] flex items-center justify-center text-[#8c92a0]">
+          ✦
         </div>
-        <h3 className="text-base font-bold text-white mb-1">No Evaluated Candidates Yet</h3>
-        <p className="text-xs text-slate-400 max-w-md mx-auto">
-          Upload resumes above and click <span className="text-brand-400 font-semibold">Run AI Match Screening</span> to rank applicants against this job opening.
+        <h3 className="font-serif text-lg font-bold text-white mb-1">No Evaluated Applicants Yet</h3>
+        <p className="text-xs text-[#8c92a0] max-w-md mx-auto">
+          Upload resumes above and click <span className="text-[#d97706] font-medium">Run Semantic Screening</span> to rank candidates against the role rubric.
         </p>
       </div>
     );
@@ -63,52 +57,43 @@ export const CandidateLeaderboard: React.FC<CandidateLeaderboardProps> = ({
     );
   };
 
-  const triggerCelebrate = () => {
-    confetti({
-      particleCount: 100,
-      spread: 70,
-      origin: { y: 0.6 },
-    });
-  };
-
   const getFitBadge = (fit: string) => {
     if (fit === 'STRONG_FIT') {
       return (
-        <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+        <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-[#0f2316] text-[#4ade80] border border-[#1a4027]">
           Strong Fit
         </span>
       );
     }
     if (fit === 'MODERATE_FIT') {
       return (
-        <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+        <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-[#251d10] text-[#fbbf24] border border-[#4a3617]">
           Moderate Fit
         </span>
       );
     }
     return (
-      <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">
+      <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-[#281318] text-[#f87171] border border-[#4a1d26]">
         Low Fit
       </span>
     );
   };
 
   return (
-    <div className="rounded-2xl glass-panel p-6 border border-slate-800 shadow-xl space-y-5">
-      {/* Header & Metric Summary */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div className="editorial-card rounded-xl p-6 space-y-5">
+      {/* Header & Metrics Summary */}
+      <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
-              <Trophy className="w-5 h-5 text-amber-400" />
-              Candidate Shortlist & Leaderboard
+          <div className="flex items-center gap-2.5">
+            <h2 className="font-serif text-xl font-bold text-white tracking-tight">
+              Ranked Candidate Shortlist
             </h2>
-            <span className="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-bold text-xs border border-slate-700">
+            <span className="font-mono text-xs text-[#8c92a0] px-2 py-0.5 rounded bg-[#16181d] border border-[#232730]">
               {leaderboard.total_evaluated} Applicants
             </span>
           </div>
-          <p className="text-xs text-slate-400 mt-0.5">
-            Ranked by AI semantic match score, hard skills alignment, and seniority rubric
+          <p className="text-xs text-[#8c92a0] mt-1">
+            Calculated across technical compatibility, seniority depth, and domain relevance
           </p>
         </div>
 
@@ -117,74 +102,74 @@ export const CandidateLeaderboard: React.FC<CandidateLeaderboardProps> = ({
           <a
             href={api.getExportCsvUrl(leaderboard.job_id)}
             download
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#181a20] hover:bg-[#232731] text-[#c3c7d2] border border-[#282d39] text-xs font-mono font-medium transition-colors"
           >
-            <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Export CSV</span>
+            <FileSpreadsheet className="w-3.5 h-3.5 text-[#4ade80]" />
+            <span>CSV</span>
           </a>
           <a
             href={api.getExportJsonUrl(leaderboard.job_id)}
             download
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#181a20] hover:bg-[#232731] text-[#c3c7d2] border border-[#282d39] text-xs font-mono font-medium transition-colors"
           >
-            <FileJson className="w-3.5 h-3.5 text-brand-400" />
-            <span>Export JSON</span>
+            <FileJson className="w-3.5 h-3.5 text-[#d97706]" />
+            <span>JSON</span>
           </a>
         </div>
       </div>
 
-      {/* Fit Metric Breakdown Bars */}
-      <div className="grid grid-cols-3 gap-3 p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800/80 text-xs">
+      {/* Metric Breakdown Stats */}
+      <div className="grid grid-cols-3 gap-3 p-3.5 rounded-lg editorial-inset text-xs">
         <div className="flex items-center gap-2.5">
-          <span className="w-3 h-3 rounded-full bg-emerald-400 flex-shrink-0" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#4ade80]" />
           <div>
-            <span className="text-slate-400 block text-[11px]">Strong Fits</span>
-            <span className="font-bold text-white text-sm">{leaderboard.strong_fit_count}</span>
+            <span className="text-[#8c92a0] block text-[11px] font-mono">Strong Fit</span>
+            <span className="font-mono font-bold text-white text-sm">{leaderboard.strong_fit_count}</span>
           </div>
         </div>
 
         <div className="flex items-center gap-2.5">
-          <span className="w-3 h-3 rounded-full bg-amber-400 flex-shrink-0" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#fbbf24]" />
           <div>
-            <span className="text-slate-400 block text-[11px]">Moderate Fits</span>
-            <span className="font-bold text-white text-sm">{leaderboard.moderate_fit_count}</span>
+            <span className="text-[#8c92a0] block text-[11px] font-mono">Moderate Fit</span>
+            <span className="font-mono font-bold text-white text-sm">{leaderboard.moderate_fit_count}</span>
           </div>
         </div>
 
         <div className="flex items-center gap-2.5">
-          <span className="w-3 h-3 rounded-full bg-rose-400 flex-shrink-0" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#f87171]" />
           <div>
-            <span className="text-slate-400 block text-[11px]">Low Fits</span>
-            <span className="font-bold text-white text-sm">{leaderboard.low_fit_count}</span>
+            <span className="text-[#8c92a0] block text-[11px] font-mono">Low Fit</span>
+            <span className="font-mono font-bold text-white text-sm">{leaderboard.low_fit_count}</span>
           </div>
         </div>
       </div>
 
-      {/* Controls: Search, Fit Filter, Compare Trigger */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-        <div className="flex items-center gap-2 w-full sm:w-auto">
+      {/* Controls: Search, Filter, Compare */}
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+        <div className="flex items-center gap-2.5 w-full sm:w-auto">
           {/* Search Box */}
           <div className="relative flex-1 sm:w-64">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" />
+            <Search className="w-3.5 h-3.5 text-[#6b7280] absolute left-3 top-2.5 pointer-events-none" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search candidate or skill..."
-              className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 focus:border-brand-500 outline-none"
+              placeholder="Filter by name or skill..."
+              className="w-full pl-8 pr-3.5 py-1.5 rounded-lg bg-[#090a0c] border border-[#232730] text-xs text-white focus:border-[#d97706] outline-none"
             />
           </div>
 
           {/* Filter Pills */}
-          <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+          <div className="flex items-center gap-1 bg-[#090a0c] p-1 rounded-lg border border-[#232730] text-xs">
             {(['ALL', 'STRONG_FIT', 'MODERATE_FIT', 'LOW_FIT'] as const).map((filter) => (
               <button
                 key={filter}
                 onClick={() => setFitFilter(filter)}
-                className={`px-2.5 py-1 rounded-lg font-semibold transition-colors ${
+                className={`px-2.5 py-1 rounded font-mono text-[11px] font-medium transition-colors ${
                   fitFilter === filter
-                    ? 'bg-brand-600 text-white'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-[#232730] text-white'
+                    : 'text-[#8c92a0] hover:text-white'
                 }`}
               >
                 {filter === 'ALL' ? 'All' : filter.replace('_FIT', '')}
@@ -193,33 +178,33 @@ export const CandidateLeaderboard: React.FC<CandidateLeaderboardProps> = ({
           </div>
         </div>
 
-        {/* Compare action */}
+        {/* Compare Action */}
         {selectedForCompare.length >= 2 && (
           <button
             onClick={() => onCompareSelected(selectedForCompare)}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition-all shadow-lg shadow-brand-600/30"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#d97706] hover:bg-[#b45309] text-white text-xs font-bold transition-all shadow-sm"
           >
-            <Scale className="w-4 h-4" />
+            <Scale className="w-3.5 h-3.5" />
             <span>Compare ({selectedForCompare.length})</span>
           </button>
         )}
       </div>
 
       {/* Candidate Table */}
-      <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/40">
+      <div className="overflow-x-auto rounded-lg border border-[#232730] bg-[#090a0c]/60">
         <table className="w-full text-left text-xs">
-          <thead className="bg-slate-900/90 text-slate-400 uppercase tracking-wider font-bold text-[10px] border-b border-slate-800">
+          <thead className="bg-[#121418] text-[#8c92a0] uppercase font-mono tracking-wider text-[10px] border-b border-[#232730]">
             <tr>
-              <th className="py-3.5 px-4 w-10">#</th>
-              <th className="py-3.5 px-4">Candidate</th>
-              <th className="py-3.5 px-4">Match Score</th>
-              <th className="py-3.5 px-4">Fit Level</th>
-              <th className="py-3.5 px-4 hidden md:table-cell">Matched Skills</th>
-              <th className="py-3.5 px-4 hidden lg:table-cell">Missing Gaps</th>
-              <th className="py-3.5 px-4 text-right">Action</th>
+              <th className="py-3 px-4 w-12">#</th>
+              <th className="py-3 px-4">Candidate</th>
+              <th className="py-3 px-4">Score</th>
+              <th className="py-3 px-4">Status</th>
+              <th className="py-3 px-4 hidden md:table-cell">Matched Skills</th>
+              <th className="py-3 px-4 hidden lg:table-cell">Skill Gaps</th>
+              <th className="py-3 px-4 text-right">Audit</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800/60">
+          <tbody className="divide-y divide-[#1e2128]">
             {filteredCandidates.map((cand, idx) => {
               const isFirst = idx === 0 && cand.fit_level === 'STRONG_FIT';
               const isSelected = selectedForCompare.includes(cand.evaluation_id);
@@ -228,80 +213,81 @@ export const CandidateLeaderboard: React.FC<CandidateLeaderboardProps> = ({
                 <tr
                   key={cand.evaluation_id}
                   onClick={() => onSelectCandidate(cand.evaluation_id)}
-                  className={`hover:bg-slate-850/80 hover:bg-slate-800/40 transition-colors cursor-pointer ${
-                    isSelected ? 'bg-brand-950/20' : ''
+                  className={`hover:bg-[#15171c] transition-colors cursor-pointer ${
+                    isSelected ? 'bg-[#181d26]' : ''
                   }`}
                 >
                   {/* Rank / Compare checkbox */}
-                  <td className="py-4 px-4 font-bold text-slate-400" onClick={(e) => e.stopPropagation()}>
+                  <td className="py-3.5 px-4 font-mono text-xs text-[#6b7280]" onClick={(e) => e.stopPropagation()}>
                     <div className="flex items-center gap-2">
                       <input
                         type="checkbox"
                         checked={isSelected}
                         onChange={() => toggleCompare(cand.evaluation_id)}
-                        className="rounded border-slate-700 bg-slate-900 text-brand-500 focus:ring-0 cursor-pointer"
+                        className="rounded border-[#2d323e] bg-[#121418] text-[#d97706] focus:ring-0 cursor-pointer"
                       />
-                      <span className={`${isFirst ? 'text-amber-400 font-extrabold flex items-center gap-0.5' : ''}`}>
-                        {isFirst && <Sparkles className="w-3.5 h-3.5 inline" />}
-                        {idx + 1}
+                      <span className={`${isFirst ? 'text-[#fbbf24] font-bold' : ''}`}>
+                        {String(idx + 1).padStart(2, '0')}
                       </span>
                     </div>
                   </td>
 
                   {/* Candidate Name & Exp */}
-                  <td className="py-4 px-4">
-                    <div className="font-bold text-slate-100 text-sm">{cand.candidate_name}</div>
-                    <div className="text-[11px] text-slate-400">
-                      {cand.total_experience_years} Yrs Exp • {cand.email || 'No email provided'}
+                  <td className="py-3.5 px-4">
+                    <div className="font-serif font-bold text-white text-sm tracking-tight">
+                      {cand.candidate_name}
+                    </div>
+                    <div className="text-[11px] text-[#8c92a0]">
+                      {cand.total_experience_years} Yrs Exp • {cand.email || 'No email'}
                     </div>
                   </td>
 
                   {/* Score */}
-                  <td className="py-4 px-4">
+                  <td className="py-3.5 px-4">
                     <ScoreGauge score={cand.match_score} size="md" showPercentage />
                   </td>
 
                   {/* Fit Level Badge */}
-                  <td className="py-4 px-4">{getFitBadge(cand.fit_level)}</td>
+                  <td className="py-3.5 px-4">{getFitBadge(cand.fit_level)}</td>
 
                   {/* Matched Skills */}
-                  <td className="py-4 px-4 hidden md:table-cell">
+                  <td className="py-3.5 px-4 hidden md:table-cell">
                     <div className="flex flex-wrap gap-1 max-w-xs">
                       {cand.matched_skills.slice(0, 3).map((skill, sIdx) => (
                         <SkillBadge key={sIdx} skill={skill} variant="matched" size="sm" />
                       ))}
                       {cand.matched_skills.length > 3 && (
-                        <span className="text-[10px] text-slate-500 font-medium self-center">
-                          +{cand.matched_skills.length - 3} more
+                        <span className="text-[10px] font-mono text-[#6b7280] self-center">
+                          +{cand.matched_skills.length - 3}
                         </span>
                       )}
                     </div>
                   </td>
 
                   {/* Missing Gaps */}
-                  <td className="py-4 px-4 hidden lg:table-cell">
+                  <td className="py-3.5 px-4 hidden lg:table-cell">
                     <div className="flex flex-wrap gap-1 max-w-xs">
                       {cand.missing_critical_skills.length > 0 ? (
                         cand.missing_critical_skills.slice(0, 2).map((skill, sIdx) => (
                           <SkillBadge key={sIdx} skill={skill} variant="missing" size="sm" />
                         ))
                       ) : (
-                        <span className="text-[11px] text-slate-500 italic">No major gaps</span>
+                        <span className="text-[11px] font-mono text-[#6b7280] italic">None</span>
                       )}
                     </div>
                   </td>
 
                   {/* Actions */}
-                  <td className="py-4 px-4 text-right">
+                  <td className="py-3.5 px-4 text-right">
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
                         onSelectCandidate(cand.evaluation_id);
                       }}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-brand-600 text-slate-200 hover:text-white font-semibold transition-colors text-xs"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#181a20] hover:bg-[#252933] text-[#e0e3eb] font-mono text-xs transition-colors"
                     >
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>Audit</span>
+                      <Eye className="w-3.5 h-3.5 text-[#8c92a0]" />
+                      <span>Review</span>
                     </button>
                   </td>
                 </tr>

@@ -1,13 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Sparkles,
-  Users,
   Briefcase,
+  FileCheck,
   Trophy,
   Activity,
-  Layers,
   AlertCircle,
-  FileCheck,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Navbar } from './components/Navbar';
@@ -56,11 +53,9 @@ export const App: React.FC = () => {
     setLoading(true);
     setErrorMessage(null);
     try {
-      // 1. Fetch LLM status
       const status = await api.getLLMStatus();
       setLlmStatus(status);
 
-      // 2. Fetch Jobs (or seed if empty)
       let jobsList = await api.getJobs();
       if (jobsList.length === 0) {
         jobsList = await api.seedSampleJobs();
@@ -69,14 +64,12 @@ export const App: React.FC = () => {
 
       if (jobsList.length > 0) {
         setSelectedJob(jobsList[0]);
-        // Fetch Leaderboard for first job
         fetchLeaderboard(jobsList[0].id);
       }
 
-      // 3. Fetch Stats
       fetchStats();
     } catch (err: any) {
-      setErrorMessage('Could not connect to backend server. Make sure FastAPI is running on port 8000.');
+      setErrorMessage('Backend offline. Ensure FastAPI is running on port 8000.');
     } finally {
       setLoading(false);
     }
@@ -126,15 +119,13 @@ export const App: React.FC = () => {
       setLeaderboard(updatedLeaderboard);
       fetchStats();
 
-      // Refresh job applicant count
       const updatedJobs = await api.getJobs();
       setJobs(updatedJobs);
 
-      // Trigger confetti if strong fit found!
       if (updatedLeaderboard.strong_fit_count > 0) {
         confetti({
-          particleCount: 120,
-          spread: 80,
+          particleCount: 80,
+          spread: 60,
           origin: { y: 0.6 },
         });
       }
@@ -165,77 +156,77 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100">
+    <div className="min-h-screen flex flex-col bg-[#0c0d0f] text-[#dedede]">
       {/* Navbar */}
       <Navbar
         llmStatus={llmStatus}
         onOpenSettings={() => setIsSettingsOpen(true)}
       />
 
-      {/* Main Content Area */}
+      {/* Main Container */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         {/* Error Alert */}
         {errorMessage && (
-          <div className="p-4 rounded-2xl bg-rose-950/60 border border-rose-800/80 text-xs text-rose-300 flex items-center justify-between shadow-lg">
+          <div className="p-3.5 rounded-lg bg-[#281318] border border-[#4a1d26] text-xs text-[#f87171] flex items-center justify-between shadow-sm">
             <div className="flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-rose-400 flex-shrink-0" />
+              <AlertCircle className="w-4 h-4 flex-shrink-0" />
               <span>{errorMessage}</span>
             </div>
             <button
               onClick={() => setErrorMessage(null)}
-              className="text-rose-400 hover:text-white font-bold"
+              className="text-[#f87171] hover:text-white font-mono text-[11px]"
             >
               Dismiss
             </button>
           </div>
         )}
 
-        {/* Top Summary Stats Bar */}
+        {/* Editorial Stats Strip */}
         {stats && (
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="p-4 rounded-2xl glass-panel border border-slate-800 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-brand-500/15 text-brand-400 flex items-center justify-center">
-                <Briefcase className="w-5 h-5" />
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <div className="p-4 rounded-xl editorial-card flex items-center gap-3.5">
+              <div className="w-9 h-9 rounded-lg bg-[#181a20] border border-[#282d39] text-[#d97706] flex items-center justify-center">
+                <Briefcase className="w-4 h-4" />
               </div>
               <div>
-                <span className="text-slate-400 text-xs block">Active Jobs</span>
-                <span className="text-lg font-extrabold text-white">{stats.total_jobs}</span>
+                <span className="text-[#8c92a0] text-[11px] font-mono block">Active Roles</span>
+                <span className="text-base font-serif font-bold text-white">{stats.total_jobs}</span>
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl glass-panel border border-slate-800 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center">
-                <FileCheck className="w-5 h-5" />
+            <div className="p-4 rounded-xl editorial-card flex items-center gap-3.5">
+              <div className="w-9 h-9 rounded-lg bg-[#181a20] border border-[#282d39] text-[#a0a5b5] flex items-center justify-center">
+                <FileCheck className="w-4 h-4" />
               </div>
               <div>
-                <span className="text-slate-400 text-xs block">Parsed Resumes</span>
-                <span className="text-lg font-extrabold text-white">{stats.total_resumes}</span>
+                <span className="text-[#8c92a0] text-[11px] font-mono block">Indexed Resumes</span>
+                <span className="text-base font-serif font-bold text-white">{stats.total_resumes}</span>
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl glass-panel border border-slate-800 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
-                <Trophy className="w-5 h-5" />
+            <div className="p-4 rounded-xl editorial-card flex items-center gap-3.5">
+              <div className="w-9 h-9 rounded-lg bg-[#181a20] border border-[#282d39] text-[#4ade80] flex items-center justify-center">
+                <Trophy className="w-4 h-4" />
               </div>
               <div>
-                <span className="text-slate-400 text-xs block">Evaluations Done</span>
-                <span className="text-lg font-extrabold text-white">{stats.total_evaluations}</span>
+                <span className="text-[#8c92a0] text-[11px] font-mono block">Evaluations</span>
+                <span className="text-base font-serif font-bold text-white">{stats.total_evaluations}</span>
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl glass-panel border border-slate-800 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
-                <Activity className="w-5 h-5" />
+            <div className="p-4 rounded-xl editorial-card flex items-center gap-3.5">
+              <div className="w-9 h-9 rounded-lg bg-[#181a20] border border-[#282d39] text-[#fbbf24] flex items-center justify-center">
+                <Activity className="w-4 h-4" />
               </div>
               <div>
-                <span className="text-slate-400 text-xs block">Avg Match Score</span>
-                <span className="text-lg font-extrabold text-white">{stats.average_match_score || 0}/10</span>
+                <span className="text-[#8c92a0] text-[11px] font-mono block">Mean Score</span>
+                <span className="text-base font-serif font-bold text-white">{stats.average_match_score || 0}/10</span>
               </div>
             </div>
           </div>
         )}
 
-        {/* Target Job Selector */}
+        {/* Job Selector */}
         <JobSelector
           jobs={jobs}
           selectedJob={selectedJob}
@@ -243,14 +234,14 @@ export const App: React.FC = () => {
           onOpenCreateModal={() => setIsCreateJobOpen(true)}
         />
 
-        {/* Resume Ingestion & Upload Component */}
+        {/* Resume Uploader */}
         <ResumeUploader
           onUploadSuccess={handleUploadSuccess}
           onTriggerBatchScreening={handleBatchScreening}
           isEvaluating={isEvaluating}
         />
 
-        {/* Ranked Candidate Leaderboard */}
+        {/* Candidate Leaderboard */}
         <CandidateLeaderboard
           leaderboard={leaderboard}
           onSelectCandidate={handleSelectCandidateForAudit}
@@ -259,8 +250,8 @@ export const App: React.FC = () => {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
-        Smart Resume Screener & ATS • Powered by FastAPI & Multi-LLM Semantic Rubric Engine
+      <footer className="border-t border-[#1e2128] py-6 text-center text-xs text-[#6b7280] font-mono">
+        Candidate Screener • Objective Rubric Evaluation Engine
       </footer>
 
       {/* Modals */}

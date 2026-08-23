@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Briefcase, Plus, Users, MapPin, Clock, ChevronDown, Sparkles } from 'lucide-react';
+import { Plus, MapPin, Clock, Users, ChevronDown, BookOpen, Layers } from 'lucide-react';
 import { Job } from '../types';
 import { SkillBadge } from './SkillBadge';
 
@@ -19,87 +19,92 @@ export const JobSelector: React.FC<JobSelectorProps> = ({
   const [showFullJD, setShowFullJD] = useState(false);
 
   return (
-    <div className="rounded-2xl glass-panel p-5 mb-6 border border-slate-800 shadow-xl">
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        {/* Left: Job selector dropdown & header */}
-        <div className="flex-1">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="text-xs uppercase font-bold tracking-wider text-brand-400 flex items-center gap-1.5">
-              <Briefcase className="w-3.5 h-3.5" /> Target Job Position
+    <div className="editorial-card rounded-xl p-6 mb-6">
+      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+        {/* Left: Job Selection & Meta */}
+        <div className="flex-1 space-y-3">
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] font-mono uppercase tracking-widest text-[#d97706] font-semibold flex items-center gap-1.5">
+              ● Active Role Opening
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="relative min-w-[280px]">
+            <div className="relative min-w-[300px]">
               <select
                 value={selectedJob?.id || ''}
                 onChange={(e) => {
                   const job = jobs.find((j) => j.id === e.target.value);
                   if (job) onSelectJob(job);
                 }}
-                className="w-full appearance-none px-4 py-2.5 rounded-xl bg-slate-850 bg-slate-900 border border-slate-700 text-white font-bold text-sm focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none pr-10 cursor-pointer shadow-inner"
+                className="w-full appearance-none px-4 py-2.5 rounded-lg bg-[#0a0b0d] border border-[#262a34] text-white font-serif text-base focus:border-[#d97706] outline-none pr-10 cursor-pointer"
               >
                 {jobs.map((job) => (
                   <option key={job.id} value={job.id}>
-                    {job.title} ({job.candidate_count || 0} evaluated)
+                    {job.title} — {job.department}
                   </option>
                 ))}
               </select>
-              <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-3.5 pointer-events-none" />
+              <ChevronDown className="w-4 h-4 text-[#8c92a0] absolute right-3 top-3.5 pointer-events-none" />
             </div>
 
             <button
               onClick={onOpenCreateModal}
-              className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 text-xs font-semibold transition-colors shadow-sm"
+              className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-[#181a20] hover:bg-[#232731] text-[#e0e3eb] border border-[#2b303d] text-xs font-semibold transition-all duration-150"
             >
-              <Plus className="w-4 h-4 text-brand-400" />
-              <span>New Job Opening</span>
+              <Plus className="w-4 h-4 text-[#d97706]" />
+              <span>Post New Role</span>
             </button>
           </div>
         </div>
 
-        {/* Right: Quick metadata chips */}
+        {/* Right: Metadata Pills */}
         {selectedJob && (
-          <div className="flex flex-wrap items-center gap-2 lg:justify-end text-xs text-slate-400">
-            <span className="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700/60 flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-slate-400" /> {selectedJob.location}
+          <div className="flex flex-wrap items-center gap-2 text-xs font-medium lg:justify-end">
+            <span className="px-3 py-1.5 rounded-lg bg-[#0a0b0d] border border-[#232730] text-[#9ca3af] flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#6b7280]" /> {selectedJob.location}
             </span>
-            <span className="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700/60 flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-slate-400" /> {selectedJob.min_experience_years}+ Yrs Exp
+            <span className="px-3 py-1.5 rounded-lg bg-[#0a0b0d] border border-[#232730] text-[#9ca3af] flex items-center gap-1.5">
+              <Clock className="w-3.5 h-3.5 text-[#6b7280]" /> {selectedJob.min_experience_years}+ Yrs Exp
             </span>
-            <span className="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700/60 flex items-center gap-1.5">
-              <Users className="w-3.5 h-3.5 text-brand-400" /> {selectedJob.candidate_count || 0} Applicants
+            <span className="px-3 py-1.5 rounded-lg bg-[#0a0b0d] border border-[#232730] text-white font-mono flex items-center gap-1.5">
+              <Users className="w-3.5 h-3.5 text-[#d97706]" /> {selectedJob.candidate_count || 0} Evaluated
             </span>
           </div>
         )}
       </div>
 
-      {/* Required & Preferred Skills list */}
+      {/* Skills Matrix & View Details */}
       {selectedJob && (
-        <div className="mt-4 pt-4 border-t border-slate-800/80">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
+        <div className="mt-5 pt-4 border-t border-[#1e2128]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold text-slate-300">Required Stack:</span>
+              <span className="text-xs font-mono uppercase tracking-wider text-[#8c92a0]">
+                Core Stack:
+              </span>
               {selectedJob.required_skills.length > 0 ? (
                 selectedJob.required_skills.map((skill, idx) => (
                   <SkillBadge key={idx} skill={skill} variant="matched" size="sm" />
                 ))
               ) : (
-                <span className="text-xs text-slate-500">General Technical Assessment</span>
+                <span className="text-xs text-[#6b7280] italic">General Technical Assessment</span>
               )}
             </div>
 
             <button
               onClick={() => setShowFullJD(!showFullJD)}
-              className="text-xs font-semibold text-brand-400 hover:text-brand-300 transition-colors self-start sm:self-auto"
+              className="text-xs font-semibold text-[#d97706] hover:text-[#f59e0b] transition-colors self-start sm:self-auto flex items-center gap-1"
             >
-              {showFullJD ? 'Hide Full JD' : 'View Full Description'}
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>{showFullJD ? 'Collapse Spec' : 'Read Full Spec'}</span>
             </button>
           </div>
 
           {selectedJob.preferred_skills.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 mt-2">
-              <span className="text-xs font-semibold text-slate-400">Preferred / Bonus:</span>
+              <span className="text-xs font-mono uppercase tracking-wider text-[#6b7280]">
+                Bonus Stack:
+              </span>
               {selectedJob.preferred_skills.map((skill, idx) => (
                 <SkillBadge key={idx} skill={skill} variant="bonus" size="sm" />
               ))}
@@ -107,7 +112,7 @@ export const JobSelector: React.FC<JobSelectorProps> = ({
           )}
 
           {showFullJD && (
-            <div className="mt-3 p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 leading-relaxed font-mono whitespace-pre-wrap">
+            <div className="mt-4 p-5 rounded-lg editorial-inset text-xs text-[#c3c7d2] leading-relaxed font-mono whitespace-pre-wrap">
               {selectedJob.raw_description}
             </div>
           )}
