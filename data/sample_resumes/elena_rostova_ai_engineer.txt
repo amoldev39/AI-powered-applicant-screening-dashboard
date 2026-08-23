@@ -1,0 +1,29 @@
+Elena Rostova
+Senior ML/NLP Engineer
+
+CONTACT INFORMATION
+-------------------
+* Email: elena.rostova@example.com | Phone: (617) 555-9204
+* Location: Boston, MA | GitHub: github.com/elena-ai
+
+PROFESSIONAL SUMMARY
+--------------------
+* Applied Machine Learning Engineer with 5+ years specializing in Natural Language Processing (NLP), Large Language Model fine-tuning, and RAG pipeline architectures.
+
+TECHNICAL PROFICIENCIES
+-----------------------
+* ML/AI: PyTorch, Transformers (Hugging Face), LangChain, vLLM, LoRA/QLoRA, Scikit-Learn
+* Languages: Python, C++, SQL
+* Infrastructure & Data: Docker, FastAPI, ChromaDB, Pinecone, MLflow, AWS S3
+* Specializations: Semantic Search, LLM Evaluation, Embeddings, Tokenization
+
+PROFESSIONAL EXPERIENCE
+-----------------------
+* Lead ML Engineer - Synthetix AI (2021 - Present): Developed and deployed enterprise RAG pipelines using PyTorch, Hugging Face, and Vector DBs. Fine-tuned open-source LLMs (Llama 3, Mistral) with PEFT/LoRA.
+* NLP Research Engineer - Cognita Labs (2019 - 2021): Built Named Entity Recognition (NER) models for unstructured medical text with BERT and spaCy.
+
+EDUCATION
+---------
+* M.S. in Artificial Intelligence - Carnegie Mellon University (2019)
+* B.S. in Computer Science - MIT (2017)
+
