@@ -6,7 +6,10 @@ import {
   EvaluationDetail,
   CandidateComparison,
   LLMStatus,
-  SystemStats
+  SystemStats,
+  RoleTaxonomy,
+  CareerReadinessReport,
+  SingleBulletOptimizeResponse
 } from '../types';
 
 const API_BASE = '/api/v1';
@@ -103,6 +106,26 @@ export const api = {
     const res = await apiClient.post<CandidateComparison>('/evaluations/compare', {
       job_id: jobId,
       evaluation_ids: evaluationIds,
+    });
+    return res.data;
+  },
+
+  // Career Readiness & Upskilling
+  getRoleTaxonomies: async (): Promise<RoleTaxonomy[]> => {
+    const res = await apiClient.get<RoleTaxonomy[]>('/career/tracks');
+    return res.data;
+  },
+
+  getCareerReadinessReport: async (resumeId: string): Promise<CareerReadinessReport> => {
+    const res = await apiClient.get<CareerReadinessReport>(`/career/readiness-report/${resumeId}`);
+    return res.data;
+  },
+
+  optimizeBullet: async (bulletPoint: string, targetRole?: string, skillsUsed?: string[]): Promise<SingleBulletOptimizeResponse> => {
+    const res = await apiClient.post<SingleBulletOptimizeResponse>('/career/optimize-bullet', {
+      bullet_point: bulletPoint,
+      target_role: targetRole,
+      skills_used: skillsUsed,
     });
     return res.data;
   },

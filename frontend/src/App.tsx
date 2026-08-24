@@ -15,6 +15,7 @@ import { CandidateDetailModal } from './components/CandidateDetailModal';
 import { CandidateCompareModal } from './components/CandidateCompareModal';
 import { LLMSettingsModal } from './components/LLMSettingsModal';
 import { CreateJobModal } from './components/CreateJobModal';
+import { CareerReadinessStudio } from './components/CareerReadinessStudio';
 import { api } from './services/api';
 import {
   Job,
@@ -24,11 +25,18 @@ import {
   CandidateComparison,
   LLMStatus,
   SystemStats,
+  RoleTaxonomy,
 } from './types';
 
 export const App: React.FC = () => {
+  const [activeMode, setActiveMode] = useState<'ats' | 'studio'>('ats');
+
   const [jobs, setJobs] = useState<Job[]>([]);
   const [selectedJob, setSelectedJob] = useState<Job | null>(null);
+  const [resumes, setResumes] = useState<Resume[]>([]);
+  const [selectedStudioResumeId, setSelectedStudioResumeId] = useState<string | null>(null);
+  const [taxonomies, setTaxonomies] = useState<RoleTaxonomy[]>([]);
+
   const [leaderboard, setLeaderboard] = useState<JobLeaderboard | null>(null);
   const [stats, setStats] = useState<SystemStats | null>(null);
   const [llmStatus, setLlmStatus] = useState<LLMStatus | null>(null);
@@ -67,6 +75,17 @@ export const App: React.FC = () => {
         fetchLeaderboard(jobsList[0].id);
       }
 
+      // Fetch Resumes
+      const rList = await api.getResumes();
+      setResumes(rList);
+      if (rList.length > 0) {
+        setSelectedStudioResumeId(rList[0].id);
+      }
+
+      // Fetch Role Taxonomies
+      const taxList = await api.getRoleTaxonomies();
+      setTaxonomies(taxList);
+
       fetchStats();
     } catch (err: any) {
       setErrorMessage('Backend offline. Ensure FastAPI is running on port 8000.');
@@ -79,6 +98,8 @@ export const App: React.FC = () => {
     try {
       const s = await api.getStats();
       setStats(s);
+      const rList = await api.getResumes();
+      setResumes(rList);
     } catch (e) {
       // Ignore background stats error
     }
@@ -107,6 +128,9 @@ export const App: React.FC = () => {
 
   const handleUploadSuccess = (newResumes: Resume[]) => {
     fetchStats();
+    if (newResumes.length > 0) {
+      setSelectedStudioResumeId(newResumes[0].id);
+    }
   };
 
   const handleBatchScreening = async () => {
@@ -157,9 +181,11 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#0c0d0f] text-[#dedede]">
-      {/* Navbar */}
+      {/* Navbar with Mode Switcher */}
       <Navbar
         llmStatus={llmStatus}
+        activeMode={activeMode}
+        onModeChange={(m) => setActiveMode(m)}
         onOpenSettings={() => setIsSettingsOpen(true)}
       />
 
@@ -181,7 +207,7 @@ export const App: React.FC = () => {
           </div>
         )}
 
-        {/* Editorial Stats Strip */}
+        {/* Global Statistics Strip */}
         {stats && (
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
             <div className="p-4 rounded-xl editorial-card flex items-center gap-3.5">
@@ -189,7 +215,7 @@ export const App: React.FC = () => {
                 <Briefcase className="w-4 h-4" />
               </div>
               <div>
-                <span className="text-[#8c92a0] text-[11px] font-mono block">Active Roles</span>
+                <span className="text-[#8c92a0] text-[11px] font-mono block">Active Openings</span>
                 <span className="text-base font-serif font-bold text-white">{stats.total_jobs}</span>
               </div>
             </div>
@@ -226,32 +252,47 @@ export const App: React.FC = () => {
           </div>
         )}
 
-        {/* Job Selector */}
-        <JobSelector
-          jobs={jobs}
-          selectedJob={selectedJob}
-          onSelectJob={handleSelectJob}
-          onOpenCreateModal={() => setIsCreateJobOpen(true)}
-        />
+        {/* View Mode 1: Recruiter Screener & ATS */}
+        {activeMode === 'ats' && (
+          <div className="space-y-6">
+            {/* Job Selector */}
+            <JobSelector
+              jobs={jobs}
+              selectedJob={selectedJob}
+              onSelectJob={handleSelectJob}
+              onOpenCreateModal={() => setIsCreateJobOpen(true)}
+            />
 
-        {/* Resume Uploader */}
-        <ResumeUploader
-          onUploadSuccess={handleUploadSuccess}
-          onTriggerBatchScreening={handleBatchScreening}
-          isEvaluating={isEvaluating}
-        />
+            {/* Resume Uploader */}
+            <ResumeUploader
+              onUploadSuccess={handleUploadSuccess}
+              onTriggerBatchScreening={handleBatchScreening}
+              isEvaluating={isEvaluating}
+            />
 
-        {/* Candidate Leaderboard */}
-        <CandidateLeaderboard
-          leaderboard={leaderboard}
-          onSelectCandidate={handleSelectCandidateForAudit}
-          onCompareSelected={handleCompareSelected}
-        />
+            {/* Candidate Leaderboard */}
+            <CandidateLeaderboard
+              leaderboard={leaderboard}
+              onSelectCandidate={handleSelectCandidateForAudit}
+              onCompareSelected={handleCompareSelected}
+            />
+          </div>
+        )}
+
+        {/* View Mode 2: Candidate Career Readiness & Upskilling Studio */}
+        {activeMode === 'studio' && (
+          <CareerReadinessStudio
+            resumes={resumes}
+            taxonomies={taxonomies}
+            selectedResumeId={selectedStudioResumeId}
+            onSelectResume={(rId) => setSelectedStudioResumeId(rId)}
+          />
+        )}
       </main>
 
       {/* Footer */}
       <footer className="border-t border-[#1e2128] py-6 text-center text-xs text-[#6b7280] font-mono">
-        Candidate Screener • Objective Rubric Evaluation Engine
+        Atelier Screener • Intelligent Career-Readiness & Dynamic Role-Matching Platform
       </footer>
 
       {/* Modals */}

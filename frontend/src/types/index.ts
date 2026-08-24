@@ -146,3 +146,93 @@ export interface SystemStats {
     low_fit: number;
   };
 }
+
+// Career Readiness & Upskilling Types
+export interface RoleTaxonomy {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  min_experience_years: number;
+  core_skills: string[];
+  preferred_skills: string[];
+  high_demand_keywords: string[];
+  industry_demand_index: number;
+  avg_salary_range: string;
+}
+
+export interface TrackMatchResult {
+  track_id: string;
+  track_title: string;
+  category: string;
+  match_score: number;
+  match_percentage: number;
+  fit_level: 'STRONG_FIT' | 'MODERATE_FIT' | 'LOW_FIT';
+  matched_skills: string[];
+  missing_high_demand_skills: string[];
+  bonus_skills: string[];
+  gap_severity: 'LOW' | 'MEDIUM' | 'HIGH';
+  summary_verdict: string;
+}
+
+export interface BulletOptimization {
+  original_bullet: string;
+  impact_score: number;
+  detected_deficiencies: string[];
+  xyz_rewrites: string[];
+  suggested_action_verb: string;
+  suggested_metrics: string[];
+}
+
+export interface ProjectBlueprint {
+  project_title: string;
+  target_role_track: string;
+  targeted_missing_skills: string[];
+  difficulty: string;
+  estimated_build_time: string;
+  architecture_overview: string;
+  tech_stack: string[];
+  key_features: string[];
+  implementation_milestones: string[];
+  portfolio_pitch: string;
+}
+
+export interface CertificationPath {
+  name: string;
+  provider: string;
+  targeted_skills: string[];
+  relevance_reason: string;
+  difficulty: string;
+  estimated_prep_hours: number;
+  url?: string;
+}
+
+export interface ResumeHealthDiagnostics {
+  overall_market_readiness_score: number;
+  total_bullet_points_analyzed: number;
+  weak_bullets_count: number;
+  action_verb_diversity_score: number;
+  quantifiable_metrics_density: number;
+  skills_in_experience_ratio: number;
+  recency_depth_warnings: string[];
+}
+
+export interface CareerReadinessReport {
+  candidate_name: string;
+  candidate_experience_years: number;
+  primary_track_match: TrackMatchResult;
+  multi_track_comparisons: TrackMatchResult[];
+  diagnostics: ResumeHealthDiagnostics;
+  bullet_optimizations: BulletOptimization[];
+  project_blueprints: ProjectBlueprint[];
+  certification_roadmap: CertificationPath[];
+  tailoring_checklist: string[];
+}
+
+export interface SingleBulletOptimizeResponse {
+  original_bullet: string;
+  impact_score: number;
+  detected_deficiencies: string[];
+  xyz_rewrites: string[];
+  suggested_action_verb: string;
+}

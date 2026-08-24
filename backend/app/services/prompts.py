@@ -1,5 +1,6 @@
 """
-LLM Prompt templates for structured resume parsing and rubric-based job matching.
+LLM Prompt templates for structured resume parsing, rubric-based job matching,
+multi-track career readiness, and Google XYZ bullet point rewriting.
 """
 
 RESUME_EXTRACTION_SYSTEM_PROMPT = """You are an expert AI Applicant Tracking System (ATS) document parser.
@@ -134,5 +135,155 @@ Full Resume Content:
     "Targeted architecture/scenario question to probe gap in Y",
     "Experience deep-dive question regarding project Z"
   ]
+}}
+"""
+
+CAREER_READINESS_SYSTEM_PROMPT = """You are a Principal Career Architect and Technical Hiring Director at a tier-1 technology company.
+Your task is to analyze a candidate's resume across standard industry engineering tracks, diagnose weaknesses, optimize duty-based bullets into Google XYZ impact statements, design portfolio project blueprints to bridge missing skills, and provide an actionable upskilling roadmap.
+
+Google XYZ Formula: 'Accomplished [X] as measured by [Y], by doing [Z]'
+Example: 'Engineered high-throughput REST API in FastAPI, decreasing p99 query latency by 42% (from 180ms to 105ms) by implementing Redis read-through caching and connection pooling.'
+
+Return ONLY a valid JSON object matching the requested schema."""
+
+CAREER_READINESS_USER_PROMPT = """Analyze this candidate's background across industry career tracks and provide comprehensive diagnostics:
+
+=== CANDIDATE PROFILE ===
+Name: {candidate_name}
+Experience: {candidate_experience_years} years
+Skills: {candidate_skills}
+Raw Resume Text:
+{resume_text}
+
+=== CAREER TRACK BENCHMARKS TO EVALUATE ===
+{track_benchmarks_json}
+
+=== OUTPUT JSON SCHEMA ===
+{{
+  "candidate_name": "{candidate_name}",
+  "candidate_experience_years": {candidate_experience_years},
+  "primary_track_match": {{
+    "track_id": "backend_eng",
+    "track_title": "Senior Backend Engineer",
+    "category": "Backend",
+    "match_score": 8.8,
+    "match_percentage": 88.0,
+    "fit_level": "STRONG_FIT",
+    "matched_skills": ["Python", "FastAPI", "PostgreSQL", "Docker"],
+    "missing_high_demand_skills": ["Kubernetes", "gRPC"],
+    "bonus_skills": ["Redis", "AWS"],
+    "gap_severity": "LOW",
+    "summary_verdict": "Candidate is highly competitive for Senior Backend roles, with minor gaps in distributed orchestration."
+  }},
+  "multi_track_comparisons": [
+    {{
+      "track_id": "devops_cloud",
+      "track_title": "Cloud & DevOps Engineer",
+      "category": "Infrastructure",
+      "match_score": 6.8,
+      "match_percentage": 68.0,
+      "fit_level": "MODERATE_FIT",
+      "matched_skills": ["Docker", "AWS", "Linux"],
+      "missing_high_demand_skills": ["Terraform", "Kubernetes", "Prometheus", "CI/CD"],
+      "bonus_skills": ["Python"],
+      "gap_severity": "MEDIUM",
+      "summary_verdict": "Strong foundation in containerization, but lacks infrastructure-as-code and observability tooling."
+    }}
+  ],
+  "diagnostics": {{
+    "overall_market_readiness_score": 82.5,
+    "total_bullet_points_analyzed": 6,
+    "weak_bullets_count": 3,
+    "action_verb_diversity_score": 75,
+    "quantifiable_metrics_density": 45.0,
+    "skills_in_experience_ratio": 80.0,
+    "recency_depth_warnings": [
+      "Key skill Kubernetes is listed in skills header but not demonstrated in any past work experience or project."
+    ]
+  }},
+  "bullet_optimizations": [
+    {{
+      "original_bullet": "Developed REST APIs using FastAPI and PostgreSQL.",
+      "impact_score": 45,
+      "detected_deficiencies": [
+        "Lacks quantifiable scale/performance metrics",
+        "Passive duty-based phrasing",
+        "Omits technical problem solved"
+      ],
+      "xyz_rewrites": [
+        "Architected 8+ async REST APIs using FastAPI and SQLAlchemy, scaling throughput by 3.5x to handle 12,000 requests/sec with sub-50ms latency.",
+        "Engineered secure microservices in FastAPI connected to PostgreSQL, reducing server-side response times by 35% through indexing and async database sessions."
+      ],
+      "suggested_action_verb": "Architected",
+      "suggested_metrics": ["35% latency reduction", "12,000 requests/sec", "99.9% uptime"]
+    }}
+  ],
+  "project_blueprints": [
+    {{
+      "project_title": "Distributed Task Queue & Telemetry Platform",
+      "target_role_track": "Senior Backend & DevOps Engineer",
+      "targeted_missing_skills": ["Kubernetes", "gRPC", "Prometheus", "Redis"],
+      "difficulty": "Portfolio-Grade",
+      "estimated_build_time": "2-3 weeks",
+      "architecture_overview": "An asynchronous distributed worker system using gRPC for inter-service communication and Kubernetes for horizontal pod autoscaling.",
+      "tech_stack": ["Python", "FastAPI", "gRPC", "Kubernetes", "Prometheus", "Grafana", "Redis"],
+      "key_features": [
+        "gRPC microservice with bi-directional streaming for telemetry collection",
+        "Kubernetes HPA deployment scaling pods based on custom Redis queue length metrics",
+        "Prometheus & Grafana dashboards tracking p95/p99 execution latencies"
+      ],
+      "implementation_milestones": [
+        "Milestone 1: Define protobuf contracts and implement high-speed gRPC server",
+        "Milestone 2: Containerize with multi-stage Docker and deploy local minikube/K3s cluster",
+        "Milestone 3: Instrument metrics exporter and configure Prometheus alerting"
+      ],
+      "portfolio_pitch": "Demonstrates mastery of distributed systems, binary protocols (gRPC), and cloud-native container orchestration."
+    }}
+  ],
+  "certification_roadmap": [
+    {{
+      "name": "Certified Kubernetes Application Developer (CKAD)",
+      "provider": "Cloud Native Computing Foundation (CNCF)",
+      "targeted_skills": ["Kubernetes", "Container Orchestration", "Helm"],
+      "relevance_reason": "Bridges the primary gap between mid-backend and cloud-native senior engineer roles.",
+      "difficulty": "Advanced",
+      "estimated_prep_hours": 40,
+      "url": "https://www.cncf.io/certification/ckad/"
+    }}
+  ],
+  "tailoring_checklist": [
+    "Quantify at least 3 bullet points with latency reductions, user traffic, or uptime percentages.",
+    "Promote Docker & AWS to the top 2 bullets in your latest work experience.",
+    "Add a dedicated 'Key Architectural Projects' section showcasing a distributed systems capstone."
+  ]
+}}
+"""
+
+BULLET_OPTIMIZER_SYSTEM_PROMPT = """You are an elite ATS Resume Coach and Staff Engineer.
+Transform a single weak or duty-based resume bullet point into 2-3 high-impact Google XYZ / STAR format revisions:
+Formula: 'Accomplished [X] as measured by [Y], by doing [Z]'
+
+Return ONLY a valid JSON object matching the requested schema."""
+
+BULLET_OPTIMIZER_USER_PROMPT = """Optimize this resume bullet point:
+
+Original Bullet: "{bullet_point}"
+Target Role: {target_role}
+Skills Involved: {skills_used}
+
+Schema:
+{{
+  "original_bullet": "{bullet_point}",
+  "impact_score": 40,
+  "detected_deficiencies": [
+    "No measurable outcome",
+    "Missing action-oriented framing"
+  ],
+  "xyz_rewrites": [
+    "Option 1 using XYZ formula...",
+    "Option 2 with architectural focus...",
+    "Option 3 with optimization metric..."
+  ],
+  "suggested_action_verb": "Spearheaded / Engineered"
 }}
 """

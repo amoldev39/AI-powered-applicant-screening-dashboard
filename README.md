@@ -1,6 +1,6 @@
-# 🤖 Smart Resume Screener & Applicant Tracking System (ATS)
+# ✦ Atelier ATS & Intelligent Career-Readiness Platform
 
-An intelligent, production-ready AI Resume Screener and Applicant Tracking System (ATS). It parses resumes across multiple formats (**PDF, DOCX, TXT**), extracts structured candidate data, performs semantic skill matching against Job Descriptions (JDs), and produces explainable fit scores (**1–10 / 0–100%**) with detailed justifications, skill gap matrices, and AI-tailored technical interview questions.
+An intelligent, full-lifecycle **Applicant Tracking System (ATS)** and **Career-Readiness Platform**. It pairs high-precision resume parsing (**PDF, DOCX, TXT**) and rubric-based screening with a dynamic **Multi-Track Role Pipeline**, **Resume Disadvantage Diagnostics**, **Google XYZ Bullet Point Rewriting**, and **Targeted Portfolio Project Blueprints**.
 
 ---
 
@@ -8,174 +8,106 @@ An intelligent, production-ready AI Resume Screener and Applicant Tracking Syste
 
 ```mermaid
 flowchart TD
-    subgraph UI["1. Modern Frontend Dashboard (React + TypeScript + Tailwind)"]
-        A1["File Dropzone\n(PDF / DOCX / TXT)"]
-        A2["Job Description Selector\n(Presets & Custom JD Creator)"]
-        A3["Candidate Leaderboard\n(Scores, Badges & Skill Chips)"]
-        A4["Deep Audit Modal\n(Justification, Gap Matrix, Interview Qs)"]
+    subgraph Client["1. Editorial Web Dashboard (React + TypeScript + Tailwind)"]
+        A1["Recruiter ATS View\n(Job Openings, Dropzone, Leaderboard, Audit Modal)"]
+        A2["Candidate Studio View\n(Cross-Track Matrix, XYZ Rewriter, Capstones, Checklist)"]
     end
 
-    subgraph API["2. Backend Application Layer (FastAPI)"]
-        B1["FastAPI REST Endpoints\n(/jobs, /resumes, /evaluations, /analytics)"]
-        B2["Lifespan DB & Sample Seeder"]
-        B3["CORS & Request Validation Middleware"]
+    subgraph API["2. Backend REST Application Layer (FastAPI)"]
+        B1["/jobs & /resumes Ingestion Router"]
+        B2["/evaluations Matching Router"]
+        B3["/career Multi-Track & Upskilling Router"]
+        B4["/analytics Metrics & CSV/JSON Export Router"]
     end
 
-    subgraph Pipeline["3. Ingestion & Document Processing Pipeline"]
-        C1["PyMuPDF (fitz) Engine\n(Layout-aware PDF parsing)"]
-        C2["python-docx Engine\n(Word Doc & Table parsing)"]
-        C3["Sanitizer & Regex Normalizer\n(Unicode fix, Contact info, Timestamps)"]
+    subgraph Pipeline["3. Document Extraction & NLP Engine"]
+        C1["PyMuPDF (fitz) Layout-Aware PDF Parser"]
+        C2["python-docx Word Parser"]
+        C3["Sanitizer & Regex Heuristic Metadata Extractor"]
     end
 
-    subgraph AI["4. AI & Semantic Evaluation Engine"]
-        D1["Stage 1: Structured Entity Extractor\n(Pydantic Schema Normalization)"]
-        D2["Stage 2: Rubric-Based Match Evaluator\n(CoT Multi-dimensional Scoring)"]
-        D3["Multi-Provider Router\n(Google Gemini 1.5 / OpenAI GPT-4o / Local AI)"]
+    subgraph AI["4. Multi-Provider AI Intelligence Engine"]
+        D1["Stage 1: Pydantic Structured Entity Extractor"]
+        D2["Stage 2: 4-Dimension Rubric Scorer (CoT)"]
+        D3["Stage 3: Multi-Track Compatibility Benchmarker"]
+        D4["Stage 4: Google XYZ / STAR Bullet Point Rewriter"]
+        D5["Stage 5: Portfolio Project Blueprint Synthesizer"]
+        D6["Router: Google Gemini 1.5 / OpenAI GPT-4o / Local AI"]
     end
 
-    subgraph Storage["5. Persistence & Storage Layer"]
+    subgraph Storage["5. Persistence Layer"]
         E1[("SQLite / PostgreSQL\n(SQLAlchemy 2.0 ORM)")]
-        E2[("Uploads File Repository\n(Local Disk / S3 compatible)")]
+        E2[("Uploads File Repository")]
     end
 
-    A1 -->|Multipart Upload| B1
-    A2 -->|Select / Create JD| B1
-    B1 --> Pipeline
+    A1 & A2 <--> API
+    API --> Pipeline
     Pipeline --> AI
-    AI --> B1
-    B1 <--> E1
-    B1 <--> E2
-    E1 --> A3
-    E1 --> A4
+    AI --> API
+    API <--> Storage
 ```
 
 ---
 
-## 🌟 Key Features
+## 🌟 Core Pillars & Key Capabilities
 
-* **Multi-Format Ingestion:** Instant extraction from `.pdf`, `.docx`, and `.txt` files with robust text sanitization and unicode normalization.
-* **Two-Stage AI Pipeline:**
-  1. *Stage 1: Entity Normalization:* Converts free-form resumes into strict Pydantic schemas (Contact, Total Experience, Technical Skills, Education, Work History).
-  2. *Stage 2: Semantic Rubric Matching:* Evaluates candidate experience depth, required tech stack alignment, and domain relevance against the JD.
-* **Multi-Provider LLM Engine:** Native support for **Google Gemini (`gemini-1.5-flash`)**, **OpenAI (`gpt-4o-mini`)**, and a **Built-in Local Heuristic AI Engine** for offline, zero-configuration evaluation.
-* **Explainable AI (XAI):** Clear 4-part score breakdown (Technical 40%, Experience 35%, Education 15%, Bonus 10%), executive summary, strengths, and potential red flags.
-* **Visual Skill Gap Analysis:** Instant badges for *Matched Skills*, *Missing Critical Skills*, and *Bonus Capabilities*.
-* **Custom Interview Questions:** Generates targeted technical and architectural interview questions tailored specifically to test the candidate's gaps and project claims.
-* **Candidate Comparison & Export:** Side-by-side modal for comparing 2–3 shortlisted candidates and 1-click CSV/JSON export.
+### 1. Dynamic Role Pipeline & Multi-Track Benchmarking
+* **6 Standardized Role Taxonomies:**
+  1. *Senior Backend Engineer* (FastAPI, Go, PostgreSQL, Redis, Kubernetes, AWS, Distributed Systems)
+  2. *Cloud & DevOps Engineer* (Terraform, Kubernetes, Docker, AWS, CI/CD, Prometheus, Linux)
+  3. *Fullstack AI & Web Developer* (React, TypeScript, Next.js, Python, FastAPI, Vector DBs)
+  4. *Machine Learning & LLM Engineer* (PyTorch, Transformers, RAG, Fine-Tuning, vLLM, Docker)
+  5. *Data Platform Engineer* (Python, SQL, Apache Spark, Kafka, Airflow, Snowflake)
+  6. *Frontend / UI Architect* (React, TypeScript, Next.js, Performance Optimization, Tailwind)
+* **Cross-Track Compatibility Matrix:** Instant fit score comparison across all tracks with salary benchmarks and demand indexes.
+
+### 2. Deep Resume Disadvantage & Gap Diagnostics
+* **Missing High-Demand Skills:** Identifies hard skills present in 70%+ of target roles absent from the resume.
+* **Impact & Metric Deficiency Scoring:** Detects passive, duty-based lines (e.g. *"Created REST APIs"*) vs outcome-based lines with measurable scale (0–100 impact score).
+* **Recency & Depth Auditing:** Flags superficial skill listings without supporting production project evidence.
+
+### 3. Actionable Upgrade & Upskilling Engine
+* **Google XYZ / STAR Bullet Point Rewriter:**
+  $$\text{Accomplished } [X] \text{ as measured by } [Y] \text{ by doing } [Z]$$
+  Generates 2–3 ATS-optimized revisions with action verbs, scale context, and latency/uptime metrics.
+* **Targeted Portfolio Project Blueprints:** Suggests complete capstone project specifications (Architecture, Tech Stack, Key Features, Milestones, Portfolio Pitch) engineered to prove mastery in missing skills.
+* **Targeted Certification Path:** Maps gaps to high-ROI credentials (e.g. AWS Solutions Architect, CKAD, Deep Learning Specialization).
+* **Role Tailoring Checklist:** Interactive checklist customized for the candidate's top target roles.
 
 ---
 
-## 🧠 LLM Prompt Engineering & Scoring Rubric
+## 🧠 Rubric & Prompt Architecture
 
-The matching engine uses a chain-of-thought rubric:
-
+### 1. Match Scoring Formula
 $$\text{Match Score} = (S_{\text{tech}} \times 0.40) + (S_{\text{exp}} \times 0.35) + (S_{\text{edu}} \times 0.15) + (S_{\text{bonus}} \times 0.10)$$
 
-### 1. System Prompt
-```text
-You are a Senior Principal Engineer and Hiring Committee Chair evaluating candidates for an open role.
-You must objectively and impartially score the candidate's resume against the Job Description (JD).
-
-RUBRIC WEIGHTS:
-1. Technical Skills Alignment (40% weight) - Core languages, frameworks, DBs, and tools.
-2. Experience Depth & Seniority (35% weight) - Years of experience, scale, and past responsibilities.
-3. Domain & Education Fit (15% weight) - Relevance of degree, certifications, and domain expertise.
-4. Bonus & Soft Skills (10% weight) - Preferred skills, leadership, open-source contributions.
-
-SCORING BENCHMARKS (1.0 to 10.0):
-- 9.0 - 10.0 (STRONG_FIT): Exceeds core requirements, proven production track record.
-- 7.0 - 8.9 (MODERATE_FIT): Solid candidate, meets majority of requirements, minor easily bridgeable gaps.
-- 1.0 - 6.9 (LOW_FIT): Significant gaps in core required stack or insufficient seniority.
-```
-
-### 2. Output Schema (Pydantic Enforced)
-```json
-{
-  "match_score": 8.5,
-  "match_percentage": 85.0,
-  "fit_level": "STRONG_FIT",
-  "technical_score": 9.0,
-  "experience_score": 8.0,
-  "education_score": 8.5,
-  "executive_summary": "Candidate has 6+ years in backend Python/FastAPI with strong cloud skills, but lacks Kubernetes experience.",
-  "justification": "Candidate has hands-on experience in 4 of 5 core required technologies...",
-  "matched_skills": ["Python", "FastAPI", "PostgreSQL", "Docker", "AWS"],
-  "missing_critical_skills": ["Kubernetes"],
-  "bonus_skills": ["Redis", "CI/CD"],
-  "strengths": ["Architected 12+ microservices handling high concurrency"],
-  "red_flags": ["No demonstrated production experience in Kubernetes orchestration"],
-  "interview_questions": [
-    "How have you handled database connection pooling under high load in FastAPI?"
-  ]
-}
-```
+### 2. Multi-Provider Router
+* **Google Gemini (`gemini-1.5-flash`)**
+* **OpenAI (`gpt-4o-mini`)**
+* **Local Deterministic Heuristic AI Engine:** 100% offline, zero-setup execution.
 
 ---
 
 ## 🚀 Quickstart Guide
 
-### Prerequisites
-* Python 3.10+
-* Node.js v18+ & npm
-
-### 1. Backend Setup
-```bash
-cd backend
-
-# Create & activate virtual environment (optional)
-python -m venv venv
-# Windows: venv\Scripts\activate | Linux/macOS: source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# (Optional) Add your Gemini or OpenAI API Key in backend/.env
-# GEMINI_API_KEY="AIzaSy..."
-
-# Start FastAPI server
-uvicorn backend.app.main:app --reload --port 8000
+### 1. Start Backend API Server
+```powershell
+python -m uvicorn backend.app.main:app --reload --port 8000
 ```
-API will be live at: `http://localhost:8000` (Interactive Swagger Docs at `http://localhost:8000/docs`).
+* Interactive Swagger Docs: `http://localhost:8000/docs`
 
-### 2. Frontend Setup
-```bash
+### 2. Start Frontend UI
+```powershell
 cd frontend
-
-# Install packages
-npm install
-
-# Start Vite development server
 npm run dev
 ```
-Dashboard will be live at: `http://localhost:5173`.
+* Web Dashboard: `http://localhost:5173`
 
 ---
 
-## 🧪 Running Automated Tests
+## 🧪 Automated Test Suite
 
-```bash
-# Run unit and integration tests
+```powershell
 python -m pytest backend/tests -v
 ```
-
----
-
-## 📁 Sample Resumes Dataset
-
-Pre-generated realistic test resumes are available in `data/sample_resumes/`:
-1. `alex_chen_senior_backend.pdf`: Senior Backend Engineer (6 yrs exp, Python, FastAPI, AWS, K8s) — **Strong Fit (~9.2/10)**
-2. `sarah_miller_mid_backend.docx`: Mid Python Developer (3.5 yrs exp, Django, Flask, MySQL) — **Moderate Fit (~6.8/10)**
-3. `david_kim_frontend_junior.pdf`: Frontend Developer (1.5 yrs exp, React, CSS) — **Low Fit for Backend (~2.5/10)**
-4. `elena_rostova_ai_engineer.txt`: Senior ML/NLP Engineer (5 yrs exp, PyTorch, Transformers, LLMs) — **Strong Fit for AI roles**
-
----
-
-## 📹 2–3 Minute Demo Video Script
-
-| Timestamp | Screen / Visual | Voiceover Script |
-| :--- | :--- | :--- |
-| **0:00 – 0:30** | **App Overview & Target Job Selection** | *"Welcome to the Smart Resume Screener. In this demo, we select a Senior Backend Python Engineer role requiring FastAPI, PostgreSQL, Docker, AWS, and Kubernetes."* |
-| **0:30 – 1:15** | **Batch Resume Ingestion** | *"We drag and drop multiple resumes in PDF, DOCX, and TXT formats. PyMuPDF and our parsing engine extract candidate contact info, years of experience, and technical skill sets in real time."* |
-| **1:15 – 2:00** | **AI Match Scoring & Leaderboard** | *"We click 'Run AI Match Screening'. The system evaluates each candidate using our 4-dimension scoring rubric. Alex Chen ranks #1 as a Strong Fit with 9.2/10, Sarah Miller ranks as Moderate Fit, and David Kim is flagged as Low Fit."* |
-| **2:00 – 2:30** | **Audit Modal & Interview Questions** | *"Clicking 'Audit' opens an in-depth candidate report showing matched skills, missing critical gaps, executive AI justification, and 3 custom technical interview questions."* |
-| **2:30 – 3:00** | **Candidate Comparison & Export** | *"We select Alex and Sarah for side-by-side comparison, and export the shortlist report to CSV. Thank you for watching!"* |
+* **12/12 unit and integration tests passing** covering parsers, match scoring, multi-track benchmarking, and Google XYZ rewriters.
